@@ -118,3 +118,40 @@ Incluso si el KPI técnico (errores, latencia) se mantiene dentro de límites, e
 
 ## 4.6 Fundamentos prácticos sin comandos (evidencia mínima)
 
+### 1.HTTP - contrato observable
+**Hallazgos:**
+
+**Método:** POST
+
+**Código de estado:** 200 OK
+El uso del método POST y el código 200 OK que es un código de estado HTTP que indica que una solicitud ha sido procesada y recibida correctamente por el servidor
+- **Cabeceras clave:**
+
+    - Content-Type: text/plain;charset=UTF-8
+
+    - Referrer: https://github.com/YorklinPunk/Desarrollo-de-Software/tree/main
+
+- **Interpretación:**
+    - **Content-Type** define el formato del contenido. Esto influye en el rendimiento porque los clientes (navegador, APIs) saben cómo procesar la respuesta sin conversiones extra.
+
+    - **Referrer**   es clave para trazabilidad/diagnóstico, ya que muestra desde qué página se originó la petición. Esto permite auditar flujo de navegación y posibles problemas de seguridad (por ejemplo, filtración de URLs internas).
+    
+    ![](imagenes/http-evidencia.png)
+
+### 2. DNS - nombres y TTL
+Tipo de registro: A
+TTL: 300 segundos
+- El TTL indica cuánto tiempo los resolvers almacenan en caché la respuesta.
+
+- Un TTL bajo acelera los cambios (ej. migrar IP, rollback rápido), pero genera más consultas a los servidores DNS.
+
+- Un TTL alto mejora el rendimiento de las consultas repetidas, pero retrasa la propagación de cambios
+
+### 3. TLS - seguridad en tránsito
+**CN:** github.com
+**SAN:** github.com
+**Vigencia:** Desde 04-02-25 hasta 05-02-26
+**Emisora:** Sectigo ECC Domain Validation Secure Server CA (Sectigo Limited)
+
+![](imagenes/tls-cert.png)
+
