@@ -1,4 +1,4 @@
 def greet():
-    print('Hello World-actualiado en main')
+    print('Hello como una función avanzada')
 
 greet()
